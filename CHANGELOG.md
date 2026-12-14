@@ -1,3 +1,15 @@
+## 2.6.2
+
+* iOS 네이티브 SDK 배포 방식을 CocoaPods `Luckieverse` 의존성(2.9.2)에서 저장소에 동봉한 `ios/Luckieverse.xcframework`(vendored)로 전환. `luckieverse_flutter.podspec`에서 `s.dependency 'Luckieverse'`를 제거하고 `s.vendored_frameworks` / `s.preserve_paths`를 추가했으며, `BidmadSDK` / `OpenBiddingHelper` / `BidmadGoogleGDPRAdapter`(`~> 7.0.1`) 의존성은 그대로 유지. `release.sh`가 배포 리포로 xcframework를 함께 복사.
+* 동봉 바이너리는 Luckieverse iOS 2.11.0이며 `ios-arm64`(실기기) + `ios-arm64_x86_64-simulator` 슬라이스를 모두 포함해 iOS 시뮬레이터 빌드가 가능. 2.9.2 대비 공개 인터페이스(arm64 `.swiftinterface`)는 동일하고, 신한·V3 운영 앱 키가 개발 웹이 아닌 운영 웹으로 연결되도록 라우팅이 추가됨.
+* Dart/브릿지 API 변경 없음.
+* 테스트: `test/ios_packaging_test.dart` 추가(podspec의 vendored 선언 및 Luckieverse 의존성 부재, Bidmad 의존성 유지, release.sh의 xcframework 복사, 실기기·시뮬레이터 슬라이스 포함 검증).
+* 문서: `GUIDE.md`의 Bidmad 의존성 설명 수정.
+* 동봉 iOS 바이너리는 LuckyVerseiOS 커밋 `0ff205a9`(SDK 2.11.0)에서 별도로 빌드한 것으로, CocoaPods `Luckieverse` 2.11.0 배포 바이너리(실기기 전용)와 빌드가 다르다. 공개 인터페이스는 동일.
+* 주의: 호스트 앱 Podfile에 `pod 'Luckieverse'`를 따로 선언하면 안 된다. 플러그인이 `Luckieverse.framework`를 동봉하므로 중복 선언 시 프레임워크가 충돌한다.
+* 주의: xcframework에 시뮬레이터 슬라이스가 다시 포함됨. iOS 네이티브 SDK는 매체사 App Store 제출 반려로 2.10.0에서 시뮬레이터 슬라이스를 제거한 바 있다. Xcode는 빌드마다 해당 슬라이스만 임베드하지만, 이 사유로 제출이 반려되면 테크랩스에 문의할 것.
+* Android: 네이티브 Android SDK는 v2.1.32이며 2.6.1에 이미 포함된 바이너리와 동일(2.6.2에서 Android 변경 없음).
+
 ## 2.6.0
 
 * 네이티브 Android SDK를 v2.1.27 → v2.1.30으로 갱신(`android/libs/Luckieverse.aar` 교체, `luckieverse.jar`는 새 AAR의 `classes.jar`로 교체). iOS는 Luckieverse 2.9.2 그대로(변경 없음).
